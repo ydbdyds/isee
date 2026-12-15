@@ -967,6 +967,7 @@ sup a:hover { opacity: 1; text-decoration: underline; }
           <div class="plan-prices">
             <div class="plan-price"><b>29.99<small>美元</small></b><span>买断，含之后的更新</span></div>
             <div class="plan-price"><b>13.99<small>美元/年</small></b><span>年度会员，随时取消</span></div>
+            <p style="grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--text-2)">会员购买暂未开放。</p>
           </div>
           <p class="plan-lead">免费版的全部功能，加上：</p>
           <ul class="plan-list">
@@ -1044,7 +1045,7 @@ sup a:hover { opacity: 1; text-decoration: underline; }
 <script>
 (() => {
   // 发布安装包后，把下载地址填在这里；留空时下载按钮跳到「价格」。
-  const DOWNLOAD_URL = "";
+  const DOWNLOAD_URL = "https://github.com/ydbdyds/isee/releases/download/v0.3/iSee-0.3.dmg";
   if (DOWNLOAD_URL) document.querySelectorAll("[data-download]").forEach((a) => { a.href = DOWNLOAD_URL; });
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
