@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>iSee</title>
+<meta name="description" content="iSee: live captions and translation under your Mac’s notch. AI correction, live recognition with Nemotron, re-transcription after meetings, answers about your meeting with sources, a vocabulary book from your English meetings, notes and speakers. Speech recognition and AI run on your Mac; live captions and translation are free.">
+<link rel="canonical" href="https://ydbdyds.github.io/isee/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ydbdyds.github.io/isee/">
+<link rel="alternate" hreflang="en" href="https://ydbdyds.github.io/isee/en/">
+<link rel="alternate" hreflang="x-default" href="https://ydbdyds.github.io/isee/">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<div class="aura" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8c.55 5.2 3.25 7.9 8.45 8.45-5.2.55-7.9 3.25-8.45 8.45-.55-5.2-3.25-7.9-8.45-8.45C8.75 9.7 11.45 7 12 1.8z"/><path fill="currentColor" d="M19 15.2c.24 2.1 1.3 3.16 3.4 3.4-2.1.24-3.16 1.3-3.4 3.4-.24-2.1-1.3-3.16-3.4-3.4 2.1-.24 3.16-1.3 3.4-3.4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7.2"/></g></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.4 12.4l3 3 6.2-6.4" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.4 8.4l7.2 7.2M15.6 8.4l-7.2 7.2" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.6c0 4.3-2.9 7.7-7 9.6-4.1-1.9-7-5.3-7-9.6V5.8z"/><path d="M9.2 12.1l2 2 3.8-4"/></g></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.4"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3" stroke-linecap="round"/><path d="M9.5 9.5h5v5h-5z"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8.2" r="3.2"/><path d="M3.4 19.4c.7-3.2 2.9-5.1 5.6-5.1s4.9 1.9 5.6 5.1"/><circle cx="16.8" cy="9.2" r="2.6"/><path d="M16 14.4c2.5.1 4.2 1.7 4.8 4.4"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 6.5c0-.9.7-1.6 1.6-1.6h4.2l2 2.2h7.6c.9 0 1.6.7 1.6 1.6v8.8c0 .9-.7 1.6-1.6 1.6H5.1c-.9 0-1.6-.7-1.6-1.6z"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.6 5.3v13.4c0 .8.9 1.3 1.6.8l10.3-6.7c.6-.4.6-1.2 0-1.6L10.2 4.5c-.7-.5-1.6 0-1.6.8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5M6.5 10.5L12 5l5.5 5.5"/></g></symbol>
+    <symbol id="i-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10.5L6 19.6v-3.9H4z"/><path d="M7.5 9.4h4M13.2 9.4h3.3M7.5 12.2h6.2" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 9.4a12 12 0 0 1 17 0M6.6 12.6a7.6 7.6 0 0 1 10.8 0M9.6 15.8a3.4 3.4 0 0 1 4.8 0"/></g><circle cx="12" cy="18.8" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.3" y="8.8" width="11" height="6.4" rx="1.4" fill="currentColor"/><path d="M21 10.3v3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../img/icon.png" alt="" width="24" height="24">iSee</a>
+    <div class="nav-links">
+      <a href="#correct" data-spy="story">Demo</a>
+      <a href="#more" data-spy="more">More Features</a>
+      <a href="#local" data-spy="local">Privacy</a>
+      <a href="#pricing" data-spy="pricing">Pricing</a>
+      <a href="#faq" data-spy="faq">FAQ</a>
+    </div>
+    <div class="switch" role="group" aria-label="语言 Language">
+      <a href="../" data-set-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <a href="./" data-set-lang="en" aria-current="page">English</a>
+    </div>
+    <a class="nav-cta" href="#pricing" data-download>Download</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="wrap" id="story">
+    <div class="story-grid">
+      <div class="stage-wrap">
+        <div class="stage" id="stage" data-ch="0" data-who="s">
+          <p class="visually-hidden">Demo: under a MacBook’s notch, an English meeting appears live as a Chinese translation above the English original. Scroll down to see AI correction, the two recognition engines, re-transcription after the meeting, asking the meeting a question, and Vocabulary with captions that show only English and note the Chinese meaning under new words.</p>
+          <div class="device" aria-hidden="true">
+            <div class="screen">
+              <div class="menubar">
+                <div class="mb-items"><b>Meeting</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></div>
+                <div class="mb-right"><svg><use href="#i-bubble"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-battery"/></svg><span class="mb-clock">Tue Oct 20 10:00 AM</span></div>
+              </div>
+              <div class="meet">
+                <div class="cams">
+                  <div class="cam" data-v="d"><span class="face">D</span><span class="cam-name">Daniel</span></div>
+                  <div class="cam" data-v="s"><span class="face">S</span><span class="cam-name">Samantha</span></div>
+                  <div class="cam" data-v="r"><span class="face">R</span><span class="cam-name">Rishi</span></div>
+                </div>
+                <div class="meet-tools"><i></i><i></i><i></i><i class="leave"></i></div>
+              </div>
+              <div class="island open" id="island">
+                <div class="ears">
+                  <div><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+                  <div class="notch"></div>
+                  <div class="end"><div class="tag"><svg><use href="#i-spark"/></svg>EN→中</div></div>
+                </div>
+                <div class="lines">
+                  <p class="tr" id="tr" lang="zh-Hans">Kafka 集群迁移已于周二完成，消费者延迟已恢复至 2 秒以下。</p>
+                  <p class="or" id="or">The <span class="w-good">Kafka</span> cluster migration finished on Tuesday, and consumer lag is back under 2 seconds.</p>
+                </div>
+              </div>
+              <div class="callout" id="callout"><i></i><span id="callout-text"></span></div>
+              <div class="win">
+                <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><b class="for-meeting">Payments Platform Weekly Sync</b><small id="win-sub" class="for-meeting">Live Captions · Apple Speech Recognition</small><span class="bar-seg for-book"><i>Vocabulary</i><i>Listening Practice</i></span><small class="bar-zh for-book">Chinese</small></div>
+                <div class="win-body">
+                  <div class="view view-tx">
+                    <div class="tl"><time>00:06</time><div class="tl-text">
+                      <div class="tl-before"><p>The <span class="w-bad">cough could</span> cluster migration finished on Tuesday, and consumer lag is back under 2 seconds.</p><p class="zh" lang="zh-Hans"><span class="w-bad">咳嗽的</span>集群迁移已于周二完成，消费者延迟已重新低于 2 秒。</p></div>
+                      <div class="tl-after"><p><span class="who v-s">Samantha</span>The <span class="w-good">Kafka</span> cluster migration finished on Tuesday, and consumer lag is back under two seconds.</p><p class="zh" lang="zh-Hans"><span class="w-good">Kafka</span> 集群迁移已于周二完成，消费者延迟已恢复至两秒以下。</p></div>
+                    </div></div>
+                    <div class="tl"><time>00:13</time><div class="tl-text">
+                      <div class="tl-before"><p>On my side, the <span class="w-bad">Cuban Eats</span> upgrade is blocked because the ingress controller still uses the old API version.</p><p class="zh" lang="zh-Hans">在我这边，<span class="w-bad">Cuban Eats</span> 升级受阻，因为入口控制器仍在使用旧版 API 版本。</p></div>
+                      <div class="tl-after"><p><span class="who v-r">Rishi</span>On my side, the <span class="w-good">Kubernetes</span> upgrade is blocked because the ingress controller still uses the old API version.</p><p class="zh" lang="zh-Hans">在我这边，<span class="w-good">Kubernetes</span> 升级被阻塞了，因为入口控制器仍在使用旧的 API 版本。</p></div>
+                    </div></div>
+                    <div class="tl"><time>00:35</time><div class="tl-text">
+                      <div class="tl-before"><p>Samantha, please own the <span class="w-bad">Rundle Cup date</span> and Rishi will finish the ingress <span class="w-bad">fixed</span> by Friday.</p><p class="zh" lang="zh-Hans">Samantha，请负责 <span class="w-bad">Rundle Cup 的日期</span>，Rishi 将在周五前完成 ingress 的修复。</p></div>
+                      <div class="tl-after"><p><span class="who v-d">Daniel</span>Agreed, Samantha. Please own the <span class="w-good">runbook update</span>, and Rishi will finish the ingress <span class="w-good">fix</span> by Friday.</p><p class="zh" lang="zh-Hans">好的，萨曼莎。请负责<span class="w-good">更新运行手册</span>，Rishi 将在周五前完成入口修复。</p></div>
+                    </div></div>
+                  </div>
+                  <div class="view view-qa" id="view-qa">
+                    <p class="qa-q" id="qa-q">Who is updating the runbook?</p>
+                    <div class="qa-state" id="qa-state" hidden><span class="spinner"></span><span id="qa-state-text">Finding what was said about it…</span></div>
+                    <p class="qa-a" id="qa-a"><span class="claim">Samantha is responsible for updating the runbook<span class="cite" data-i="10">00:31</span>.</span> <span class="claim">Daniel agreed and asked Samantha to own it<span class="cite" data-i="11">00:35</span>.</span></p>
+                    <div class="qa-src" id="qa-src">
+                      <p class="qa-src-title">Sources: 2 sentences</p>
+                      <div class="src"><span class="cite" data-i="10">00:31</span><div><p><span class="who v-s">Samantha</span>We should also update the runbook before the next release.</p><p class="zh" lang="zh-Hans">我们还需要在下次发布前更新运行手册。</p></div></div>
+                      <div class="src"><span class="cite" data-i="11">00:35</span><div><p><span class="who v-d">Daniel</span>Agreed, Samantha.</p><p class="zh" lang="zh-Hans">好的，萨曼莎。</p></div></div>
+                    </div>
+                    <p class="qa-foot" id="qa-foot">Answered on this Mac by Qwen3.5-4B in 1.3 s</p>
+                    <div class="qa-bottom">
+                      <div class="track" id="qa-track"><span class="playhead" id="playhead" style="--p:53.2%"></span></div>
+                      <div class="qa-ask"><span id="qa-typed" class="placeholder">Ask about what was said</span><span class="send"><svg><use href="#i-up"/></svg></span></div>
+                    </div>
+                  </div>
+                  <div class="view view-book">
+                    <div class="bk-list">
+                      <p><b>ingress controller</b>a network component</p>
+                      <p><b>on my side</b>in my part of the work</p>
+                      <p class="on"><b>own</b>be responsible for</p>
+                      <p><b>retention policy</b>rules for data keeping</p>
+                      <p><b>sounds good</b>I agree, that works for me</p>
+                      <p><b>staging database</b>a test database</p>
+                    </div>
+                    <div class="bk-detail">
+                      <p class="bk-term">own<small>Word</small></p>
+                      <p class="bk-heard">Heard 1 time in 1 meeting</p>
+                      <p class="bk-def">be responsible for</p>
+                      <p class="bk-zh" id="bk-zh"><span class="bk-link">Show Chinese Meaning</span><span class="bk-mean" lang="zh-Hans">负责</span></p>
+                      <div class="bk-progress"><span class="bk-dots"><i></i><i></i><i></i><i></i><i></i></span>Not practiced yet<span class="bk-btn">I Know This</span></div>
+                      <div class="bk-src">
+                        <p class="bk-src-title">Original Audio · 1 Sentence</p>
+                        <div class="bk-line"><span class="play" id="bk-play"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></span><div><p class="bk-said" id="bk-said">Please <mark>own</mark> the runbook update, and Rishi will finish the ingress fix by Friday.</p><p class="bk-meta">Daniel · Payments Platform Weekly Sync · 00:37<span class="bk-link">Show Translation</span></p></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="base" aria-hidden="true"></div>
+        </div>
+        <nav class="chapters" aria-label="Demo">
+          <a href="#correct" data-ch="1"><span>AI Correction</span><i><b></b></i></a>
+          <a href="#recognize" data-ch="2"><span>Live Recognition</span><i><b></b></i></a>
+          <a href="#retranscribe" data-ch="3"><span>Re-transcription</span><i><b></b></i></a>
+          <a href="#ask" data-ch="4"><span>Ask This Meeting</span><i><b></b></i></a>
+          <a href="#vocab" data-ch="5"><span>Vocabulary</span><i><b></b></i></a>
+        </nav>
+      </div>
+
+      <div class="steps">
+        <article class="step first on">
+          <p class="kicker k-ai">iSee</p>
+          <h1 class="h-xl">Every word you hear,<br><span class="glow">right under the notch.</span></h1>
+          <p class="body">In meetings, videos and lectures, captions and translations appear live under the notch. Misheard words get fixed by AI; when the meeting ends, iSee listens to it again; and if you can’t remember what was said, just ask. <b>Speech recognition and AI run on your Mac.</b></p>
+          <div class="step-stats">
+            <div class="stat"><b>0.2<small>s</small></b><span>Preview translation, mid-sentence</span></div>
+            <div class="stat"><b>1.4<small>s</small></b><span>Accurate translation as it ends<sup><a href="#fn1">1</a></sup></span></div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#pricing" data-download>Download</a>
+            <a class="more" href="#correct">Scroll to see how it works</a>
+          </div>
+          <p class="meta">Requires macOS 26.4 or later and a Mac with Apple silicon</p>
+        </article>
+
+        <article class="step" id="correct">
+          <p class="kicker k-ai">AI Correction</p>
+          <h2 class="h-l">Misheard a word?<br>It puts it right.</h2>
+          <p class="body">Once a sentence is recognized, AI checks it against the sentences before it and your glossary, and fixes misheard words. <b>It only accepts changes that sound or are spelled alike</b>; adding words, rewording, or swapping in a word that sounds different is always blocked, and the caption stays as it was.</p>
+          <div class="verdicts">
+            <div class="verdict ok"><svg aria-hidden="true"><use href="#i-ok"/></svg><div><del>Kofka</del> → <ins>Kafka</ins><small>Sounds alike, accepted. Correction 0.72 s, final translation 0.67 s</small></div></div>
+            <div class="verdict no"><svg aria-hidden="true"><use href="#i-no"/></svg><div>Cuban Eats → <del>Kafka Eats</del><small>Doesn’t sound alike, blocked; the caption stays as it was<sup><a href="#fn3">3</a></sup></small></div></div>
+          </div>
+        </article>
+
+        <article class="step" id="recognize">
+          <p class="kicker k-cyan">Live Recognition</p>
+          <h2 class="h-l">English meetings,<br>heard by ears that know the jargon.</h2>
+          <p class="body">Apple Speech Recognition is the default. When people speak English, you can switch to NVIDIA’s open-source Nemotron, which runs on the Neural Engine and uses only about 130 MB of memory. <b>Same sentence — click to compare.</b></p>
+          <div class="engine-pick">
+            <div class="seg" id="engine-seg" role="group" aria-label="Choose a recognition engine" style="--i:1">
+              <span class="thumb" aria-hidden="true"></span>
+              <button type="button" data-engine="apple" aria-pressed="false">Apple Speech Recognition</button>
+              <button type="button" data-engine="nemotron" aria-pressed="true">Nemotron</button>
+            </div>
+          </div>
+          <div class="step-stats">
+            <div class="stat"><b><span class="from">40</span> → 68</b><span>Of 90 jargon terms, how many are recognized correctly<sup><a href="#fn4">4</a></sup></span></div>
+            <div class="stat"><b><span class="from">13.7%</span> → 10.8%</b><span>Errors per 100 words<sup><a href="#fn4">4</a></sup></span></div>
+          </div>
+        </article>
+
+        <article class="step" id="retranscribe">
+          <p class="kicker k-green">Re-transcription After Meetings</p>
+          <h2 class="h-l">When the meeting ends,<br>it listens once more, carefully.</h2>
+          <p class="body">As soon as the meeting ends, Qwen3-ASR transcribes the whole recording again on your Mac for a far more accurate transcript, then corrects, translates, identifies speakers and writes notes all over again. <b>Keep scrolling to watch it rewrite each line.</b></p>
+          <div class="step-stats">
+            <div class="stat"><b><span class="from">13.7%</span> → 4.8%</b><span>Word errors in 5 real English meetings<sup><a href="#fn4">4</a></sup></span></div>
+            <div class="stat"><b><span class="from">6.9%</span> → 1.2%</b><span>Errors in a Chinese voice memo<sup><a href="#fn5">5</a></sup></span></div>
+            <div class="stat"><b>4.4<small>min</small></b><span>To transcribe a 51-minute meeting<sup><a href="#fn1">1</a></sup></span></div>
+          </div>
+        </article>
+
+        <article class="step" id="ask">
+          <p class="kicker k-ai">Ask This Meeting</p>
+          <h2 class="h-l">Can’t remember who said what?<br>Just ask.</h2>
+          <p class="body">AI answers only from this meeting’s transcript and marks each sentence with the time it was said; click it to play from there. <b>If nothing in the meeting supports an answer, it says so.</b></p>
+          <div class="ask-chips" role="group" aria-label="Sample questions">
+            <button type="button" class="chip" aria-pressed="true">Who is updating the runbook?</button>
+            <button type="button" class="chip" aria-pressed="false">What’s blocking the Kubernetes upgrade?</button>
+            <button type="button" class="chip" aria-pressed="false">How is the storage alert being handled?</button>
+            <button type="button" class="chip" aria-pressed="false">Did anyone bring up the budget?</button>
+          </div>
+          <div class="checks">
+            <div><svg aria-hidden="true"><use href="#i-check"/></svg>Quoted sentences must exist</div>
+            <div><svg aria-hidden="true"><use href="#i-check"/></svg>Names and numbers must match</div>
+            <div><svg aria-hidden="true"><use href="#i-check"/></svg>Off-topic answers are hidden</div>
+            <div><svg aria-hidden="true"><use href="#i-check"/></svg>If nothing is found, it says so</div>
+          </div>
+        </article>
+
+        <article class="step" id="vocab">
+          <p class="kicker k-gloss">Vocabulary</p>
+          <h2 class="h-l">The English your meetings use,<br>understood bit by bit.</h2>
+          <p class="body">After an English meeting, its phrases, terms and new words go into Vocabulary, with the most-used first. Each comes with the sentence and recording from the meeting; explanations are in English, and the Chinese meaning appears only when you click. <b>Captions can also show English only, with the Chinese meaning noted under words you haven’t learned yet.</b></p>
+          <div class="step-stats">
+            <div class="stat"><b>40<small>entries</small></b><span>From a 51-minute meeting, in about 2 minutes<sup><a href="#fn1">1</a></sup></span></div>
+            <div class="stat stat-practice">
+              <div class="ladder" role="img" aria-label="After you understand it once, practice again after 1, 3, 7 and 14 days; understood five times in a row counts as known"><i></i><span><em>1 day</em></span><i></i><span><em>3 days</em></span><i></i><span><em>7 days</em></span><i></i><span><em>14 days</em></span><i></i></div>
+              <span>Listening Practice: once you understand it, practice again days later; five in a row counts as known</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="wrap">
+      <div class="section-head rise">
+        <p class="kicker k-amber">More Features</p>
+        <h2 class="h-l">And there’s more,<br>every bit of it useful.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile span-4 rise">
+          <span class="t-label">Identify Speakers</span>
+          <h3 class="t-title">See who said it at a glance.</h3>
+          <p class="t-text">After the meeting, iSee analyzes the recording on your Mac and labels every sentence with its speaker. Type in names, and the transcript and exports use them right away.</p>
+          <div class="names" aria-hidden="true"><span class="name"><i style="background:var(--v-d)"></i>Daniel</span><span class="name"><i style="background:var(--v-s)"></i>Samantha</span><span class="name"><i style="background:var(--v-r)"></i>Rishi</span></div>
+          <div class="track" id="speaker-track" aria-hidden="true"></div>
+        </article>
+        <article class="tile span-2 rise">
+          <span class="t-label">Notes After Meetings</span>
+          <h3 class="t-title">Your notes, already written.</h3>
+          <p class="t-text">Summary, key points, action items and open questions.</p>
+          <div class="notes">
+            <h4>Action Items</h4>
+            <ul><li>Rishi finishes the ingress configuration fix by Friday.</li><li>The team updates the runbook before the next release.</li><li>The team adds 50 GB of storage today.</li></ul>
+          </div>
+        </article>
+        <article class="tile span-2 rise">
+          <span class="t-label">Import Audio and Video</span>
+          <div class="t-big" data-count="30">30<small>s</small></div>
+          <p class="t-text">To process a 1-minute meeting video, with corrections, translation, speakers and notes all done at once.<sup><a href="#fn1">1</a></sup></p>
+          <div class="formats" aria-hidden="true"><span>mp3</span><span>m4a</span><span>wav</span><span>mp4</span><span>mov</span></div>
+          <div class="job" aria-hidden="true"><span id="job-text">Product Review.mp4 · Correcting and translating</span><div class="job-bar"><i id="job-bar"></i></div></div>
+        </article>
+        <article class="tile span-4 rise">
+          <span class="t-label">Voice Memos and Dictation</span>
+          <div class="duo">
+            <div><span class="keys" aria-label="Control Option M"><span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">M</span></span><h3 class="t-title">Voice Memo</h3><p class="t-text">Had a thought? Press once and say it, press again to finish. The recording and text are saved together in History.</p></div>
+            <div><span class="keys" aria-label="Control Option V"><span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">V</span></span><h3 class="t-title">Dictation</h3><p class="t-text">Anywhere you can type, <b>hold to talk and release to type</b>.</p></div>
+          </div>
+          <div class="composer" id="composer" aria-hidden="true">
+            <div class="composer-head"><i></i><span id="composer-state">Released, typed</span></div>
+            <span id="composer-text">Please send the updated runbook to the platform team before Friday.</span><span class="caret"></span>
+          </div>
+        </article>
+        <article class="tile span-4 rise">
+          <span class="t-label">Caption Window</span>
+          <h3 class="t-title">Sharing your screen? Everyone can read along.</h3>
+          <p class="t-text">A black window with large type that you can move and resize freely, change the font size of anytime, and keep on top of everything.</p>
+          <div class="shot"><img src="../img/caption-window.png" width="1520" height="600" loading="lazy" alt="Caption window: a large Chinese translation above the English original, with the sentence being spoken on the bottom line"></div>
+        </article>
+        <article class="tile span-2 rise">
+          <span class="t-label">Hide When Sharing Screen</span>
+          <h3 class="t-title">Others can’t see your captions.</h3>
+          <p class="t-text">With this on, people can’t see the notch captions when you share your screen, and system screenshots leave them out; the caption window stays visible as usual. Some screen recorders and meeting apps can still capture them, so to be safe, share a single window, or a screen without the notch captions.</p>
+          <div class="mirror" aria-hidden="true">
+            <figure><div class="mini"><i class="mini-cap"></i></div><figcaption>Your screen</figcaption></figure>
+            <figure><div class="mini shared"><i class="mini-notch"></i></div><figcaption>What others see</figcaption></figure>
+          </div>
+        </article>
+        <article class="tile span-2 rise">
+          <span class="t-label">On-Device Speech Recognition</span>
+          <div class="t-big" data-count="45">45<small>languages</small></div>
+          <p class="t-text">and regions, including Chinese, Cantonese, English, Japanese and Korean, with translation into 25 languages.<sup><a href="#fn2">2</a></sup></p>
+        </article>
+        <article class="tile span-4 rise">
+          <span class="t-label">Keyboard Shortcuts · Try pressing them on this page</span>
+          <div class="press-grid">
+            <button type="button" class="press" data-key="C"><span class="keys"><span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">C</span></span><span class="what">Start or stop captions</span><span class="did">Captions start; the first sentence appears under the notch</span></button>
+            <button type="button" class="press" data-key="N"><span class="keys"><span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">N</span></span><span class="what">Show or hide the control panel</span><span class="did">The control panel opens out of the notch</span></button>
+            <button type="button" class="press" data-key="M"><span class="keys"><span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">M</span></span><span class="what">Start or stop a voice memo</span><span class="did">Recording; press again when you’re done</span></button>
+            <button type="button" class="press" data-key="V"><span class="keys"><span class="kbd">⌃</span><span class="kbd">⌥</span><span class="kbd">V</span></span><span class="what">Hold to talk, release to type</span><span class="did">Listening; release to type</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="local" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker k-green">Privacy</p>
+        <h2 class="statement" id="statement">Recognition and AI run on your Mac.<br><span class="hl">Recordings are never uploaded</span>.</h2>
+      </div>
+      <div class="facts">
+        <div class="fact rise"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Recordings stay on this Mac</h3><p>Live recognition and re-transcription both happen on your Mac, and audio is never uploaded. With local models selected, correction, translation, notes, questions and Vocabulary are done on your Mac too.</p></div>
+        <div class="fact rise"><svg aria-hidden="true"><use href="#i-people"/></svg><h3>No meeting bots</h3><p>iSee listens to your Mac’s audio directly. It doesn’t join meetings or change meeting settings, and works with meeting apps, browsers and media players.</p></div>
+        <div class="fact rise"><svg aria-hidden="true"><use href="#i-chip"/></svg><h3>Open-source models, run locally</h3><p>Downloaded the first time they’re needed, then available offline, with memory freed automatically when you’re done.</p></div>
+        <div class="fact rise"><svg aria-hidden="true"><use href="#i-folder"/></svg><h3>Your data, in your hands</h3><p>Recordings, captions and notes are stored on your computer, and deleting an item deletes its recording too. If you choose Claude, only text is sent.</p></div>
+      </div>
+      <div class="models rise" aria-label="Models used">
+        <span class="model">Qwen3.5-4B <small>3 GB</small></span>
+        <span class="model">Hy-MT2-1.8B <small>1 GB</small></span>
+        <span class="model">Qwen3-ASR-1.7B <small>3.7 GB</small></span>
+        <span class="model">Nemotron 0.6B <small>630 MB</small></span>
+        <span class="model">Parakeet TDT 0.6B <small>610 MB</small></span>
+        <span class="model">pyannote · WeSpeaker <small>20 MB</small></span>
+        <span class="model">Apple On-Device Model <small>Built into macOS</small></span>
+        <span class="model">Apple Translation <small>Downloaded per language</small></span>
+        <span class="model">Claude <small>Cloud · Optional</small></span>
+      </div>
+      <p class="models-note">Each model is downloaded only when it’s needed. Captions use about 4 GB of memory and re-transcription about 5 GB, freed automatically when done.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head rise">
+        <p class="kicker k-cyan">Pricing</p>
+        <h2 class="h-l">Captions and translation,<br>always free.</h2>
+        <p class="sub">When you first install iSee, you can try member features free for 14 days, no payment details needed.</p>
+      </div>
+      <div class="plans">
+        <article class="plan rise">
+          <h3 class="plan-name">Free</h3>
+          <div class="plan-prices">
+            <div class="plan-price"><b>$0</b><span>Download and start using it</span></div>
+          </div>
+          <ul class="plan-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Live captions</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Translation</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Dictation</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Voice memos</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Caption window</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>History and recording playback</li>
+          </ul>
+        </article>
+        <article class="plan member rise">
+          <h3 class="plan-name">Membership</h3>
+          <div class="plan-prices">
+            <div class="plan-price"><b>$29.99</b><span>Lifetime, including future updates</span></div>
+            <div class="plan-price"><b>$13.99<small>/year</small></b><span>Yearly, cancel anytime</span></div>
+            <p style="grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--text-2)">Membership isn’t on sale yet.</p>
+          </div>
+          <p class="plan-lead">Everything in Free, plus:</p>
+          <ul class="plan-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI correction for live captions</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nemotron for live English recognition</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Re-transcription of recordings after meetings</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Speaker identification</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI notes</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ask This Meeting</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vocabulary, listening practice and word notes</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Import audio and video</li>
+          </ul>
+        </article>
+      </div>
+      <p class="plans-note">One license works on 3 Macs. The first payment for Lifetime or Yearly can be <a href="../refund.html#en">refunded within 14 days, no reason needed</a>. If you choose Claude as the engine, Anthropic bills for API usage separately.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head rise"><h2 class="h-l">Frequently Asked Questions</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Which meeting and video apps does it work with?</summary>
+          <div class="answer">Any app that plays sound on your Mac: meeting apps, web meetings and videos in a browser, media players and podcasts. It can also listen to just one app. For in-person meetings, use the microphone; when system audio and the microphone are both on, system audio is labeled “Them” and the microphone “Me”.</div>
+        </details>
+        <details>
+          <summary>Can I trust the answers from Ask This Meeting?</summary>
+          <div class="answer">AI answers only from this meeting’s transcript and marks every sentence with the time it was said. iSee checks each sentence: quoted sentences must exist, names, product names and numbers in the answer must appear in that sentence or the one next to it, and off-topic answers are hidden; <b>when nothing supports an answer, it says it found nothing</b>. Small local models occasionally blend the meaning of two sentences, so every sentence comes with its source — click it to hear what was actually said.</div>
+        </details>
+        <details>
+          <summary>How are the words in Vocabulary chosen?</summary>
+          <div class="answer">First, iSee finds common meeting expressions that were used, like sounds good and on my side; then AI picks out phrases and words worth learning. Every entry is checked: <b>it was actually said in the meeting</b>, it isn’t a name or too basic, and a phrase must be in the system dictionary or be a term made of nouns. Each one that passes is explained from the two or three sentences in the meeting that used it. Small local models still sometimes pick the wrong sense, so every entry comes with the original sentence and audio; what was actually said is what counts.</div>
+        </details>
+        <details>
+          <summary>Does it work on Macs without a notch?</summary>
+          <div class="answer">Yes. On screens without a notch, captions appear at the top center of the screen; you can also open the caption window.</div>
+        </details>
+        <details>
+          <summary>Does it need an internet connection?</summary>
+          <div class="answer">The first time they’re needed, speech recognition models, translation language packs and local AI models are downloaded. After that, recognition, translation, correction, notes, questions and Vocabulary all work offline; you only need to be online if you choose Claude as the engine. Membership licenses are checked online once a week and keep working for up to 30 days offline.</div>
+        </details>
+        <details>
+          <summary>Which languages are supported?</summary>
+          <div class="answer">On-device speech recognition supports 45 languages and regions, including Mandarin, Cantonese, English, Japanese, Korean, French, German and Spanish, and can translate into 25 languages, depending on what macOS provides. Nemotron live recognition is for English only. Re-transcription after meetings supports Chinese, English, French, German, Spanish, Italian, Portuguese and Russian; other languages keep their live recognition results. Vocabulary is built from English meetings only.</div>
+        </details>
+        <details>
+          <summary>What are the system requirements?</summary>
+          <div class="answer">macOS 26.4 or later on a Mac with Apple silicon. While captions are on, the two local models use about 4 GB of memory, freed when captions stop. Re-transcription uses about 5 GB, freed when it finishes, and pauses while captions are running.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <ol>
+      <li id="fn1">Speeds were measured on a MacBook Pro (M5 chip, 16 GB of memory). In a 1-minute, three-person English test meeting, correction, translation, notes and questions used Qwen3.5-4B, and preview translations used Hy-MT2-1.8B. Re-transcribing a 51-minute English meeting recording with Qwen3-ASR took about 4.4 minutes, and about 13 minutes including correction, translation, speaker identification and notes, all in the background; building Vocabulary from the same meeting with Qwen3.5-4B took about 2 minutes and added 40 entries. Speeds vary by Mac and content.</li>
+      <li id="fn2">Language counts are for on-device speech recognition and translation in macOS 27; what’s available depends on the system.</li>
+      <li id="fn3">The meeting in the demos and screenshots is a three-person English test meeting made with speech synthesis; the captions, preview translations, corrections, final translations, re-transcription, answers, Vocabulary and word notes are all real iSee output.</li>
+      <li id="fn4">Recognition accuracy comes from 5 real English technical meetings: 12 segments, 4,369 words in all, proofread word by word by hand into a reference, counting errors per 100 words. Jargon means the 90 technical terms among them, such as Kafka, Terraform, CVE and Jira. On recordings made with a laptop microphone in a meeting room, Nemotron misses quiet speech from people far from the microphone, and its overall error rate is level with Apple Speech Recognition, though it still gets more jargon right (15 vs. 12 out of 20).</li>
+      <li id="fn5">The Chinese voice memo is a 43-second synthesized Mandarin test recording: 7 sentences with English terms such as Redis and Jira mixed in, with errors counted character by character against a proofread reference.</li>
+    </ol>
+    <div class="fine">
+      <p>Mac and macOS are trademarks of Apple Inc. Qwen, Hy-MT2, Nemotron, Parakeet, Claude and other names belong to their respective owners.</p>
+      <div class="fine-row">
+        <span>© 2026 Dario Chen</span>
+        <nav class="legal" aria-label="Policies"><a href="../privacy.html#en">Privacy Policy</a><a href="../terms.html#en">Terms of Use</a><a href="../refund.html#en">Refund Policy</a><a href="mailto:ydbdyds@gmail.com">ydbdyds@gmail.com</a></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>
