@@ -550,6 +550,8 @@ sup a:hover { opacity: 1; text-decoration: underline; }
 .plan-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
 .plan-price b { display: block; font-size: clamp(36px, 3.6vw, 46px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .plan-price b small { font-size: 0.36em; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+/* English prices carry a longer unit, so the unit sits on its own line under the number. */
+:lang(en) .plan-price b small { display: block; margin: 8px 0 0; font-size: 15px; line-height: 1.2; }
 .plan-price span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
 .plan-lead { margin-bottom: -10px; font-size: 14px; color: var(--text-3); }
 .plan-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; font-size: 16px; line-height: 1.45; }
